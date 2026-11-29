@@ -15,7 +15,12 @@ class ProductGridCubit extends Cubit<ProductGridState> {
   }
 
   Future<void> fetchProducts() async {
-    emit(state.copyWith(status: ProductStatus.loading, clearError: true));
+    emit(
+      state.copyWith(
+        productStatus: ProductStatus.loading,
+        clearProductError: true,
+      ),
+    );
 
     final result = await _productsRepo.fetchProducts(
       search: state.search,
@@ -27,14 +32,19 @@ class ProductGridCubit extends Cubit<ProductGridState> {
       onSuccess: (data) {
         emit(
           state.copyWith(
-            status: ProductStatus.success,
+            productStatus: ProductStatus.success,
             total: data.total,
             products: data.products,
           ),
         );
       },
       onError: (errorModel) {
-        emit(state.copyWith(status: ProductStatus.failure, error: errorModel));
+        emit(
+          state.copyWith(
+            productStatus: ProductStatus.failure,
+            productError: errorModel,
+          ),
+        );
       },
     );
   }
@@ -76,15 +86,31 @@ class ProductGridCubit extends Cubit<ProductGridState> {
   }
 
   Future<void> getCategoryList() async {
+    emit(
+      state.copyWith(
+        categoriesStatus: CategoriesStatus.loading,
+        clearCategoriesError: true,
+      ),
+    );
     final result = await _productsRepo.getCategoryList();
+
     result.when(
       onSuccess: (fetchedCategories) {
         final List<String> categoriesWithAll = ["All", ...fetchedCategories];
-        emit(state.copyWith(categories: categoriesWithAll));
+        emit(
+          state.copyWith(
+            categories: categoriesWithAll,
+            categoriesStatus: CategoriesStatus.success,
+          ),
+        );
       },
       onError: (errorModel) {
-        final List<String> categoriesWithAll = ["All"];
-        emit(state.copyWith(categories: categoriesWithAll));
+        emit(
+          state.copyWith(
+            categoriesStatus: CategoriesStatus.failure,
+            categoriesError: errorModel,
+          ),
+        );
       },
     );
   }

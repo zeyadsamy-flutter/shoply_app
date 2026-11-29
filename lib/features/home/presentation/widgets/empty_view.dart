@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class ProductsEmptyView extends StatelessWidget {
-  const ProductsEmptyView({super.key});
+class EmptyView extends StatelessWidget {
+  const EmptyView({super.key});
 
   @override
   Widget build(BuildContext context) {

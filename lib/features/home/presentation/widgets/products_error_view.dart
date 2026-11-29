@@ -8,7 +8,9 @@ class ProductsErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final error = context.select((ProductGridCubit cubit) => cubit.state.error);
+    final error = context.select(
+      (ProductGridCubit cubit) => cubit.state.productError,
+    );
 
     final IconData icon = switch (error?.errorType) {
       ApiErrorType.noInternet => Icons.wifi_off_rounded,
@@ -29,9 +31,6 @@ class ProductsErrorView extends StatelessWidget {
             onPressed: () {
               final cubit = context.read<ProductGridCubit>();
               cubit.fetchProducts();
-              if (cubit.state.categories.isEmpty) {
-                cubit.getCategoryList();
-              }
             },
             child: const Text('Try Again'),
           ),

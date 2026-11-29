@@ -3,10 +3,13 @@ import 'package:shoply/core/error/api_error_model.dart';
 import 'package:shoply/features/home/data/models/product_model.dart';
 
 enum ProductStatus { initial, loading, success, failure }
+enum CategoriesStatus { initial, loading, success, failure }
 
 class ProductGridState extends Equatable {
-  final ProductStatus _status;
-  final ApiErrorModel? _error;
+  final ProductStatus _productStatus;
+  final CategoriesStatus _categoriesStatus;
+  final ApiErrorModel? _productError;
+  final ApiErrorModel? _categoriesError;
   final String _selectedOption;
   final String _search;
   final String _defaultSelectedCategory;
@@ -16,8 +19,10 @@ class ProductGridState extends Equatable {
   final List<String> _categories;
 
   const ProductGridState({
-    this._status = ProductStatus.initial, 
-    this._error,
+    this._productStatus = ProductStatus.initial,
+    this._categoriesStatus = CategoriesStatus.initial,
+    this._productError,
+    this._categoriesError,
     this._selectedOption = 'Recommended',
     this._search = "",
     this._defaultSelectedCategory = 'All',
@@ -29,9 +34,12 @@ class ProductGridState extends Equatable {
   // copy with
   ProductGridState copyWith({
     String? selectedOption,
-    bool clearError = false,
-    ProductStatus? status,
-    ApiErrorModel? error,
+    bool clearProductError  = false,
+    bool clearCategoriesError  = false,
+    ProductStatus? productStatus,
+    CategoriesStatus? categoriesStatus,
+    ApiErrorModel? productError,
+    ApiErrorModel? categoriesError,
     String? search,
     String? selectedCategory,
     int? viewedCount,
@@ -40,8 +48,10 @@ class ProductGridState extends Equatable {
     List<String>? categories,
   }) {
     return ProductGridState(
-      status: status ?? _status,
-      error: clearError ? null : (error ?? _error),
+      productStatus: productStatus ?? _productStatus,
+      categoriesStatus: categoriesStatus ?? _categoriesStatus,
+      productError: clearProductError ? null : (productError ?? _productError),
+      categoriesError: clearCategoriesError ? null : (categoriesError ?? _categoriesError),
       selectedOption: selectedOption ?? _selectedOption,
       search: search ?? _search,
       defaultSelectedCategory: selectedCategory ?? _defaultSelectedCategory,
@@ -59,12 +69,16 @@ class ProductGridState extends Equatable {
   String get selectedCategory => _defaultSelectedCategory;
   int get viewedCount => _viewedCount;
   num get total => _productsCount;
-  ProductStatus get status => _status;
-  ApiErrorModel? get error => _error;
+  ProductStatus get productStatus => _productStatus;
+  CategoriesStatus get categoriesStatus => _categoriesStatus;
+  ApiErrorModel? get productError => _productError;
+  ApiErrorModel? get categoriesError => _categoriesError;
   @override
   List<Object?> get props => [
-    _status,
-    _error,
+    _productStatus,
+    _categoriesStatus,
+    _productError,
+    _categoriesError,
     _selectedOption,
     _search,
     _defaultSelectedCategory,
