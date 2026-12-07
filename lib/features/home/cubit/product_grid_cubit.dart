@@ -6,7 +6,10 @@ import 'package:shoply/features/home/data/repo/products_repo.dart';
 
 class ProductGridCubit extends Cubit<ProductGridState> {
   final ProductsRepo _productsRepo;
-  ProductGridCubit({required this._productsRepo}) : super(ProductGridState());
+  ProductGridCubit({required this._productsRepo}) : super(ProductGridState()) {
+    fetchProducts();
+    getCategoryList();
+  }
   void selectOption(String selected) {
     if (state.selectedOption == selected) return;
 

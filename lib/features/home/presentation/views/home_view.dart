@@ -41,8 +41,6 @@ class _HomeViewState extends State<HomeView> {
       providers: [
         BlocProvider(
           create: (context) => ProductGridCubit(productsRepo: productsRepo)
-            ..fetchProducts()
-            ..getCategoryList(),
         ),
         BlocProvider(create: (context) => ProductSelectedCubit()),
       ],
