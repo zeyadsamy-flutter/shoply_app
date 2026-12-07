@@ -21,9 +21,7 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
-  late final ProductSelectedCubit _selectedController;
-  late final ProductGridCubit _gridController;
-
+  late final ProductsRepo productsRepo;
   @override
   void initState() {
     super.initState();
@@ -34,22 +32,19 @@ class _HomeViewState extends State<HomeView> {
     final CategoriesService categoriesService = CategoriesService(
       apiService: apiService,
     );
-    final ProductsRepo productsRepo = ProductsRepo(
-      productsService,
-      categoriesService,
-    );
-    _selectedController = ProductSelectedCubit();
-    _gridController = ProductGridCubit(productsRepo: productsRepo);
-    _gridController.fetchProducts();
-    _gridController.getCategoryList();
+    productsRepo = ProductsRepo(productsService, categoriesService);
   }
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => _gridController),
-        BlocProvider(create: (context) => _selectedController),
+        BlocProvider(
+          create: (context) => ProductGridCubit(productsRepo: productsRepo)
+            ..fetchProducts()
+            ..getCategoryList(),
+        ),
+        BlocProvider(create: (context) => ProductSelectedCubit()),
       ],
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
